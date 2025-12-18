@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Pro | Ürün Detay Sayfası</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0F1628;
+            --muted: #64738B;
+            --line: #E2E8F0;
+            --brand: #5B60F0;
+            --warn: #F59E0C;
+            --r: 18px;
+            --r2: 14px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Üst Header */
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 25px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; }
+        .logo { width: 35px; height: 35px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), #5323e3); }
+
+        .search {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 99px;
+            padding: 8px 15px;
+        }
+
+        .search input { border: none; background: transparent; width: 100%; outline: none; padding-left: 10px; }
+
+        /* Ana Grid Yapısı ve Responsive (Madde 5, 16) */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+            .top { flex-wrap: wrap; }
+            .search { order: 3; max-width: 100%; }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: var(--r2);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Ürün Galerisi (Madde 9, 18) */
+        .gallery { display: grid; grid-template-columns: 80px 1fr; gap: 15px; }
+        .thumbs { display: flex; flex-direction: column; gap: 10px; }
+        .thumb { 
+            width: 80px; height: 80px; border-radius: 10px; border: 2px solid transparent; 
+            overflow: hidden; cursor: pointer; background: #f1f5f9; transition: 0.2s;
+        }
+        .thumb.active { border-color: var(--brand); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .main-img-container { 
+            position: relative; border-radius: var(--r); overflow: hidden; 
+            background: #f1f5f9; aspect-ratio: 1/1; border: 1px solid var(--line);
+        }
+        #mainImg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .main-img-container:hover #mainImg { transform: scale(1.08); }
+
+        /* Ürün Bilgileri ve Fiyat (Madde 8) */
+        .sticky { position: sticky; top: 20px; }
+        h1 { font-size: 26px; margin: 0 0 5px 0; font-weight: 800; }
+        .price-box { background: #f8fafc; padding: 15px; border-radius: 12px; margin: 15px 0; border: 1px solid var(--line); }
+        .price { font-size: 32px; font-weight: 900; color: var(--brand); }
+        .old-price { text-decoration: line-through; color: var(--muted); font-size: 16px; }
+        .badge-off { background: #ef4444; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; margin-left: 10px; font-weight: bold; }
+
+        /* Varyant Seçimi (Madde 10, 19) */
+        .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+        .chip { 
+            border: 1px solid var(--line); padding: 8px 18px; border-radius: 99px; 
+            cursor: pointer; font-weight: 600; transition: all 0.2s; background: white;
+        }
+        .chip.active { border-color: var(--brand); background: #f5f3ff; color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+
+        /* Adet Kontrolü (Madde 11, 20) */
+        .qty-control { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+        .qty-btn { 
+            width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+            background: white; cursor: pointer; font-size: 20px; font-weight: bold; transition: 0.2s;
+        }
+        .qty-btn:hover { background: var(--line); }
+        .qty-input { width: 50px; text-align: center; border: none; font-size: 18px; font-weight: bold; background: transparent; }
+
+        /* Butonlar (Madde 12) */
+        .btn {
+            flex: 1; padding: 16px; border-radius: 12px; border: none; font-weight: 800; 
+            cursor: pointer; transition: all 0.2s; font-size: 15px; letter-spacing: 0.5px;
+        }
+        .btn-primary { background: var(--brand); color: white; }
+        .btn-primary:hover { background: #4a4fd4; transform: translateY(-2px); }
+        .btn-secondary { background: #1e293b; color: white; }
+        .btn-secondary:hover { background: #0f172a; }
+
+        /* Benzer Ürünler (Madde 13, 16) */
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .p-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; transition: all 0.3s; background: #fff; cursor: pointer; }
+        .p-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--brand); }
+        .p-img { background: #f1f5f9; border-radius: 8px; aspect-ratio: 1/1; margin-bottom: 10px; overflow: hidden; }
+        .p-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Yorumlar (Madde 14) */
+        .review { padding: 15px 0; border-bottom: 1px solid var(--line); }
+        .review:last-child { border: none; }
+
+        /* Toast Bildirim Sistemi (Madde 21) */
+        .toast {
+            position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white;
+            padding: 16px 24px; border-radius: 12px; box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            transform: translateY(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 9999;
+            font-weight: bold;
+        }
+        .toast.show { transform: translateY(0); }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <div class="brand"><div class="logo"></div> Yobodobo Store</div>
+            <div class="search"><input type="text" placeholder="Ürün ara..."></div>
+            <div id="cartDisplay" style="font-weight: 800; color: var(--brand);">Sepet (0)</div>
+        </header>
+
+        <nav style="margin-bottom: 20px; font-size: 13px; color: var(--muted); padding-left: 5px;">
+            Ana Sayfa / Elektronik / Kulaklık / <b style="color: var(--text)">Pulse Pro</b>
+        </nav>
+
+        <div class="grid">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card gallery">
+                    <div class="thumbs" id="thumbGallery">
+                        <div class="thumb active"><img src="https://picsum.photos/500/500?random=1" alt="1"></div>
+                        <div class="thumb"><img src="https://picsum.photos/500/500?random=2" alt="2"></div>
+                        <div class="thumb"><img src="https://picsum.photos/500/500?random=3" alt="3"></div>
+                    </div>
+                    <div class="main-img-container">
+                        <img id="mainImg" src="https://picsum.photos/500/500?random=1" alt="Pulse Pro Ana Görsel">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-top: 0;">Ürün Özellikleri</h3>
+                    <p class="muted">Pulse Pro, hibrit aktif gürültü engelleme (ANC) teknolojisi ve özel 40mm sürücüleri ile stüdyo kalitesinde ses sunar. [cite: 8, 22] 
+                    40 saate varan pil ömrü ve ergonomik tasarımıyla uzun süreli kullanımlar için idealdir.</p>
+                </div>
+            </div>
+
+            <div class="card sticky">
+                <h1>Pulse Pro Wireless Kulaklık</h1>
+                <div style="color: var(--warn); font-size: 18px; margin-bottom: 10px;">
+                    ★★★★★ <span style="color: var(--text); font-size: 14px; font-weight: bold; margin-left: 5px;">4.6 (128 Değerlendirme)</span>
+                </div>
+                
+                <div class="price-box">
+                    <div class="old-price">₺2.999</div>
+                    <div class="price">₺2.499 <span class="badge-off">%17 İndirim</span></div>
+                    <div style="font-size: 13px; color: #059669; font-weight: bold; margin-top: 8px;">✓ Ücretsiz Kargo - Bugün Kargoda</div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: 700; font-size: 14px; color: var(--muted);">RENK SEÇENEĞİ</label>
+                    <div class="chips" id="colorOptions">
+                        <div class="chip active">Siyah</div>
+                        <div class="chip">Mavi</div>
+                        <div class="chip">Gece Moru</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: 700; font-size: 14px; color: var(--muted);">BEDEN</label>
+                    <div class="chips" id="sizeOptions">
+                        <div class="chip active">Standart</div>
+                        <div class="chip">Large</div>
+                    </div>
+                </div>
+
+                <div class="qty-control">
+                    <button class="qty-btn" id="btnMinus" aria-label="Azalt">-</button>
+                    <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99" readonly>
+                    <button class="qty-btn" id="btnPlus" aria-label="Artır">+</button>
+                    <span style="font-size: 12px; color: var(--muted); font-weight: 600;">Stok: 12 Adet</span>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button class="btn btn-primary" id="addCart">SEPETE EKLE</button>
+                    <button class="btn btn-secondary">HEMEN AL</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="card" style="margin-top: 25px;">
+            <h3 style="margin-top: 0;">Benzer Ürünler</h3>
+            <div class="similar-grid">
+                <div class="p-card">
+                    <div class="p-img"><img src="https://picsum.photos/200/200?random=10" alt="ZenPods"></div>
+                    <div style="font-weight: bold; font-size: 14px;">ZenPods ANC</div>
+                    <div style="color: var(--brand); font-weight: 900; margin-top: 5px;">₺2.199</div>
+                </div>
+                <div class="p-card">
+                    <div class="p-img"><img src="https://picsum.photos/200/200?random=11" alt="AirBeat"></div>
+                    <div style="font-weight: bold; font-size: 14px;">AirBeat 2.0</div>
+                    <div style="color: var(--brand); font-weight: 900; margin-top: 5px;">₺1.850</div>
+                </div>
+                <div class="p-card">
+                    <div class="p-img"><img src="https://picsum.photos/200/200?random=12" alt="SonicMax"></div>
+                    <div style="font-weight: bold; font-size: 14px;">SonicMax Pro</div>
+                    <div style="color: var(--brand); font-weight: 900; margin-top: 5px;">₺3.400</div>
+                </div>
+                <div class="p-card">
+                    <div class="p-img"><img src="https://picsum.photos/200/200?random=13" alt="Wave"></div>
+                    <div style="font-weight: bold; font-size: 14px;">Wave Studio</div>
+                    <div style="color: var(--brand); font-weight: 900; margin-top: 5px;">₺2.750</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top: 25px; margin-bottom: 50px;">
+            <h3 style="margin-top: 0;">Kullanıcı Yorumları (128)</h3>
+            <div class="review">
+                <div style="font-weight: bold;">Ayşe Yılmaz <span style="color: var(--warn); margin-left: 10px;">★★★★★</span></div>
+                <p class="muted" style="margin: 5px 0;">Ses kalitesi beklentimin çok üzerinde. ANC özelliği metroda harika çalışıyor. [cite: 14]</p>
+            </div>
+            <div class="review">
+                <div style="font-weight: bold;">Mehmet Kaya <span style="color: var(--warn); margin-left: 10px;">★★★★☆</span></div>
+                <p class="muted" style="margin: 5px 0;">Batarya ömrü muazzam. Tek şarjla bir haftayı çıkarttım. Tavsiye ederim. [cite: 14]</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast">Ürün sepete eklendi!</div>
+
+    <script>
+        /** * JAVASCRIPT GÖREVLERİ (Madde 17)
+         */
+
+        // 1. Galeri Görsel Değişimi (Madde 18)
+        const mainImg = document.getElementById('mainImg');
+        const thumbs = document.querySelectorAll('.thumb');
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbs.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                mainImg.src = thumb.querySelector('img').src;
+            });
+        });
+
+        // 2. Varyant Seçimi Active State (Madde 19)
+        function handleSelection(containerId) {
+            const container = document.getElementById(containerId);
+            container.addEventListener('click', (e) => {
+                const chip = e.target.closest('.chip');
+                if (chip) {
+                    container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                }
+            });
+        }
+        handleSelection('colorOptions');
+        handleSelection('sizeOptions');
+
+        // 3. Adet Kontrolü ve Validasyon (Madde 11, 20)
+        const qtyInput = document.getElementById('qtyInput');
+        document.getElementById('btnPlus').addEventListener('click', () => {
+            if (parseInt(qtyInput.value) < 99) { // Maksimum 99 kontrolü
+                qtyInput.value = parseInt(qtyInput.value) + 1;
+            }
+        });
+
+        document.getElementById('btnMinus').addEventListener('click', () => {
+            if (parseInt(qtyInput.value) > 1) { // Minimum 1 kontrolü
+                qtyInput.value = parseInt(qtyInput.value) - 1;
+            }
+        });
+
+        // 4. Sepete Ekleme ve Toast Bildirimi (Madde 21, 22)
+        const toast = document.getElementById('toast');
+        const cartDisplay = document.getElementById('cartDisplay');
+        let totalItemsInCart = 0;
+
+        document.getElementById('addCart').addEventListener('click', () => {
+            // Seçilen verileri al
+            const color = document.querySelector('#colorOptions .active').innerText;
+            const size = document.querySelector('#sizeOptions .active').innerText;
+            const qty = qtyInput.value;
+
+            // Simülasyon: Sepet sayısını güncelle
+            totalItemsInCart += parseInt(qty);
+            cartDisplay.innerText = `Sepet (${totalItemsInCart})`;
+
+            // Toast bildirimini göster
+            toast.innerText = `${qty} Adet (${color} - ${size}) Sepete Eklendi!`;
+            toast.classList.add('show');
+            
+            // 3 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
